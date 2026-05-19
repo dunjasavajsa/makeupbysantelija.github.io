@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Makeup by Santelija</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f5f1;
+            color: #1f1d1b;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        nav {
+            width: 100%;
+            padding: 28px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            background: rgba(248, 245, 241, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(31, 29, 27, 0.08);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #27231f;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.5;
+        }
+
+        main {
+            padding-top: 92px;
+        }
+
+        .hero {
+            min-height: calc(100vh - 92px);
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+            align-items: stretch;
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 8vw;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            color: #92765e;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(50px, 7vw, 86px);
+            font-weight: 500;
+            line-height: 0.95;
+            max-width: 640px;
+        }
+
+        .line {
+            width: 120px;
+            height: 1px;
+            background: #b89d78;
+            margin: 34px 0;
+        }
+
+        .hero-copy p,
+        .text-block p {
+            color: #5a534d;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 560px;
+        }
+
+        .hero-image {
+            min-height: 560px;
+        }
+
+        .section {
+            min-height: 70vh;
+            display: grid;
+            grid-template-columns: minmax(320px, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 7vw;
+            padding: 90px 8vw;
+            border-top: 1px solid rgba(31, 29, 27, 0.08);
+        }
+
+        .section:nth-child(even) {
+            background: #fffaf5;
+        }
+
+        .section:nth-child(odd) .text-block {
+            order: -1;
+        }
+
+        .image-frame {
+            aspect-ratio: 4 / 5;
+            max-height: 680px;
+            overflow: hidden;
+        }
+
+        .text-block {
+            max-width: 520px;
+        }
+
+        .text-block span {
+            display: block;
+            margin-bottom: 18px;
+            color: #92765e;
+            font-size: 12px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+
+        .text-block h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 4vw, 54px);
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        footer {
+            padding: 55px 8vw;
+            color: #7b7169;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(31, 29, 27, 0.08);
+        }
+
+        @media(max-width: 860px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+                padding: 22px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px 22px;
+            }
+
+            main {
+                padding-top: 134px;
+            }
+
+            .hero,
+            .section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-copy {
+                padding: 58px 24px 42px;
+            }
+
+            .hero-image {
+                min-height: 420px;
+            }
+
+            .section {
+                min-height: auto;
+                gap: 34px;
+                padding: 68px 24px;
+            }
+
+            .section:nth-child(odd) .text-block {
+                order: 0;
+            }
+
+            .image-frame {
+                aspect-ratio: 1 / 1.12;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Makeup by Šantelija</div>
+
+        <div class="nav-links">
+            <a href="#o-meni">O meni</a>
+            <a href="#cenovnik">Cenovnik</a>
+            <a href="#saveti">Saveti</a>
+            <a href="#vodic">Vodič</a>
+            <a href="#instagram">Instagram</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="o-meni">
+            <div class="hero-copy">
+                <div class="eyebrow">Profesionalni makeup</div>
+                <h1>You, but better.</h1>
+                <div class="line"></div>
+                <p>
+                    Sofisticirana šminka za venčanja, posebne prilike i dane kada želiš da izgledaš nežno, sveže i sigurno u sebe.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img src="assets/IMG_6746.JPG" alt="Minimalistička placeholder makeup fotografija">
+            </div>
+        </section>
+
+        <section class="section" id="cenovnik">
+            <div class="image-frame">
+                <img src="assets/IMG_3877.JPG" alt="Placeholder fotografija za uslugu šminkanja">
+            </div>
+
+            <div class="text-block">
+                <span>Savet 01</span>
+                <h2>Priprema kože pravi razliku.</h2>
+                <p>
+                    Veče pre termina hidriraj lice laganom kremom i izbegni agresivne pilinge. Šminka najlepše legne kada je koža mirna i nahranjena.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="saveti">
+            <div class="image-frame">
+                <img src="assets/IMG_0314.jpg" alt="Placeholder fotografija za makeup savete">
+            </div>
+
+            <div class="text-block">
+                <span>Savet 02</span>
+                <h2>Ponesi inspiraciju, ali ostavi prostor.</h2>
+                <p>
+                    Fotografije pomažu da se brzo razumemo, a najbolji rezultat dolazi kada stil prilagodimo tvom licu, tenu i prilici za koju se spremaš.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="vodic">
+            <div class="image-frame">
+                <img src="assets/IMG_8843.JPG" alt="Placeholder fotografija za vodič kroz šminkanje">
+            </div>
+
+            <div class="text-block">
+                <span>Savet 03</span>
+                <h2>Manje koraka, čistiji utisak.</h2>
+                <p>
+                    Kada želiš elegantan izgled, fokus stavi na ujednačen ten, nežno definisane oči i detalj koji nosi celu priču.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="instagram">
+        Instagram · termini · kontakt
+    </footer>
+</body>
+</html>
